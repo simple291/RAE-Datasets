@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download and verify the 21 paper evaluation scenes from GitHub Releases."""
+"""Download and verify the fixed paper evaluation scenes from GitHub Releases."""
 from __future__ import annotations
 
 import argparse
@@ -114,7 +114,7 @@ def download(url, path, expected=None, retries=5):
     raise AssertionError("unreachable")
 
 
-DEFAULT_TAG = "paper-test21-v1"
+LEGACY_TAG = "paper-test21-v1"
 
 
 def restore(bundle, output, scene):
@@ -161,7 +161,7 @@ def restore(bundle, output, scene):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default="simple291/RAE-Datasets")
-    parser.add_argument("--tag", default=DEFAULT_TAG)
+    parser.add_argument("--tag", help="Batch release (default: catalog version); use paper-test21-v1 for the original 21")
     parser.add_argument("--output", type=Path, default=Path("Datasets"))
     parser.add_argument("--cache", type=Path, default=Path(".rae-datasets-cache"))
     parser.add_argument("--manifest", type=Path, help="Override datasets.json")
@@ -172,12 +172,17 @@ def main(argv=None):
     manifest = args.manifest or Path(__file__).resolve().with_name("datasets.json")
     catalog = json.loads(manifest.read_text(encoding="utf-8-sig"))
     scenes = catalog["datasets"]
-    if len(scenes) != 21 or len({s["id"] for s in scenes}) != 21:
-        raise ValueError("Expected 21 unique paper evaluation scenes")
+    if (not scenes or len(scenes) != catalog["scene_count"] or
+            len({s["id"] for s in scenes}) != len(scenes) or sum(s["test"] for s in scenes) != catalog["test_views"]):
+        raise ValueError("Dataset counts differ from catalog")
+    base_tag = catalog.get("base_release", LEGACY_TAG)
+    catalog_tag = catalog.get("release_tag", LEGACY_TAG)
+    if args.tag == base_tag and base_tag != catalog_tag:
+        scenes = [s for s in scenes if s.get("asset_tag", base_tag) == base_tag]
     wanted = {x.casefold() for x in args.dataset or []}
     selected, found = [], set()
     for row in scenes:
-        if not re.fullmatch(r"[a-z0-9-]+", row["id"]) or row["archive"] != row["id"] + ".zip":
+        if not re.fullmatch(r"[a-z0-9_-]+", row["id"]) or row["archive"] != row["id"] + ".zip":
             raise ValueError("Invalid archive or scene name")
         if not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) or row["bytes"] <= 0:
             raise ValueError(f"Invalid archive checksum for {row['id']}")
@@ -193,9 +198,10 @@ def main(argv=None):
         return
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", args.repo):
         raise ValueError("Expected --repo owner/name")
-    base = f"https://github.com/{args.repo}/releases/download/{quote(args.tag, safe='')}"
     args.cache.mkdir(parents=True, exist_ok=True)
     for row in selected:
+        tag = row.get("asset_tag", base_tag) if args.tag in (None, catalog_tag) else args.tag
+        base = f"https://github.com/{args.repo}/releases/download/{quote(tag, safe='')}"
         name = asset_name(row["archive"])
         bundle = download(base + "/" + quote(name), args.cache / name,
                           {"size": row["bytes"], "sha256": row["sha256"]})

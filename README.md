@@ -1,10 +1,10 @@
 # RAE-Datasets · 论文测试批次
 
-本仓库发布用于 RAE-Fable 与 ObjectGS 对比的 **21 个固定场景**。共 2,341 个训练视角、205 个验证视角、286 个测试视角。每个场景可以单独下载。后续模型微调沿用本版本的测试相机、图像尺寸和视角 ID，便于逐视角比较。[下载论文数据集](https://github.com/simple291/RAE-Datasets/releases/tag/paper-test21-v1) · [固定测试视角](test_views.json) · [数据来源与许可](SOURCES.md)
+论文固定测试批 `paper-test24-v1` 用于比较 PresenceGS（历史实验名 RAE-Fable）与 ObjectGS。共 **24 个场景，2,593 个训练、205 个验证、322 个固定测试视角**。场景 1–21 的编号、文件和划分沿用原发布；22–24 是本次纳入的合成场景。[本次发布](https://github.com/simple291/RAE-Datasets/releases/tag/paper-test24-v1) · [原 21 景发布](https://github.com/simple291/RAE-Datasets/releases/tag/paper-test21-v1) · [固定测试视角](test_views.json) · [数据来源与许可](SOURCES.md)
 
 ## 场景
 
-点击名称下载对应场景的 ZIP。完整下载量约 2.66 GiB。
+点击名称下载对应场景的 ZIP。完整下载量约 2.97 GiB。
 
 | 数据集 | 场景 ID | 训练 | 验证 | 测试 |
 |---|---|---:|---:|---:|
@@ -29,7 +29,10 @@
 | [v_004 三瓶](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/trade-v004.zip) | `trade-v004` | 56 | 0 | 8 |
 | [flower 曝光组 2](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/hdrnerf-flower.zip) | `hdrnerf-flower` | 29 | 3 | 3 |
 | [合成玻璃杯](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/synthetic-glass.zip) | `synthetic-glass` | 84 | 0 | 12 |
-| **合计** | **21 个场景** | **2341** | **205** | **286** |
+| [合成标签瓶](https://github.com/simple291/RAE-Datasets/releases/download/paper-test24-v1/bottle_label.zip) | `bottle_label` | 84 | 0 | 12 |
+| [合成标签杯](https://github.com/simple291/RAE-Datasets/releases/download/paper-test24-v1/cup_label.zip) | `cup_label` | 84 | 0 | 12 |
+| [合成茶杯](https://github.com/simple291/RAE-Datasets/releases/download/paper-test24-v1/cup_tea.zip) | `cup_tea` | 84 | 0 | 12 |
+| **合计** | **24 个场景** | **2593** | **205** | **322** |
 
 ## 下载与校验
 
@@ -40,15 +43,15 @@ git clone https://github.com/simple291/RAE-Datasets.git
 cd RAE-Datasets
 python -m pip install requests
 python download_datasets.py --list
-python download_datasets.py --dataset synthetic-glass --dataset nerfbk-cup --output Datasets
+python download_datasets.py --dataset bottle_label --dataset cup_label --dataset cup_tea --output Datasets
 ```
 
-省略 `--dataset` 会下载全部 21 个场景。`--download-only` 仅缓存 ZIP，`--cache` 可指定缓存目录。下载脚本支持断点续传，对照固定清单校验每包的字节数和 SHA-256，再还原到 `Datasets/<场景 ID>/`。也可以从上表直接下载 ZIP，用仓库根目录的校验表手动核对。[包清单](datasets.json) · [SHA-256](SHA256SUMS)
+省略 `--dataset` 会下载全部 24 个场景。使用 `--tag paper-test21-v1` 可只下载原 21 景。`--download-only` 仅缓存 ZIP，`--cache` 可指定缓存目录。下载脚本支持断点续传，对照固定清单校验每包的字节数和 SHA-256，再还原到 `Datasets/<场景 ID>/`。也可以从上表直接下载 ZIP，用仓库根目录的校验表手动核对。[包清单](datasets.json) · [SHA-256](SHA256SUMS)
 
 ## 文件与评测
 
-每个场景包含原尺寸 RGB、逐帧相机内外参、可用掩码，以及训练时的前景与背景初始点云。`adaptation_manifest.json` 中的相对路径定位各类输入，`split.json` 记录固定划分。数据包还包含逐文件 SHA-256。合成玻璃杯的折射材质、背景与换背景真值单列在 `evaluation_only/`，仅用于评估。
+每个场景包含原尺寸 RGB、逐帧相机内外参、可用掩码，以及训练时的前景与背景初始点云。`adaptation_manifest.json` 中的相对路径定位各类输入，`split.json` 记录固定划分。数据包还包含逐文件 SHA-256。合成玻璃杯及新增三个场景的材质分区、空背景与换背景真值单列在 `evaluation_only/`，仅用于评估。
 
-微调实验使用训练视角更新参数，验证视角用于选择配置。报告结果时按 `test_views.json` 使用相同的相机和原图尺寸，先在场景内对逐视角指标等权平均，再对 21 个场景等权汇总。实际调整应记录模型版本、配置及所用验证视角。验证集为 0 的场景可从训练集另留验证帧，并记录帧 ID。
+微调实验使用训练视角更新参数，验证视角用于选择配置。报告结果时按 `test_views.json` 使用相同的相机和原图尺寸，先在场景内对逐视角指标等权平均，再对所报告批次的场景等权汇总，并注明批次版本。实际调整应记录模型版本、配置及所用验证视角。验证集为 0 的场景可从训练集另留验证帧，并记录帧 ID。
 
 LF Ship 的 156 张轮廓中，9 张来自历史掩码，147 张通过原始网格提示与 SAM2 补齐，细索边缘可能有误分。teatime 以玻璃茶杯和咖啡杯的并集作为前景，3 个测试视角都有 RGB，完整并集参考掩码仅 `test_0` 有效。各来源的署名、引用、适配和使用条件见[来源说明](SOURCES.md)。

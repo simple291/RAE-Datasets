@@ -1,7 +1,9 @@
 {
-  "schema": "rae-paper-test21-v1",
-  "scene_count": 21,
-  "test_views": 286,
+  "schema": "rae-paper-test24-v1",
+  "release_tag": "paper-test24-v1",
+  "base_release": "paper-test21-v1",
+  "scene_count": 24,
+  "test_views": 322,
   "datasets": [
     {
       "id": "baisuishan",
@@ -275,6 +277,48 @@
       "bytes": 95037582,
       "sha256": "90bf9ae5d0a242964131ac67ec389878939dff8b43f7696cd04be3b74d3bef0d",
       "files": 974
+    },
+    {
+      "id": "bottle_label",
+      "name": "合成标签瓶",
+      "source_family": "synthetic2",
+      "frames": 96,
+      "train": 84,
+      "val": 0,
+      "test": 12,
+      "archive": "bottle_label.zip",
+      "bytes": 120116313,
+      "sha256": "b2d1dbdaa2817c170b8e7f3e3547cfc19da0e7134161eb82382f07e1963aa70d",
+      "files": 1262,
+      "asset_tag": "paper-test24-v1"
+    },
+    {
+      "id": "cup_label",
+      "name": "合成标签杯",
+      "source_family": "synthetic2",
+      "frames": 96,
+      "train": 84,
+      "val": 0,
+      "test": 12,
+      "archive": "cup_label.zip",
+      "bytes": 115822663,
+      "sha256": "abc256119b7d0a6462320af5e5217785150efa7f99306e13b6192bec46b327a3",
+      "files": 1262,
+      "asset_tag": "paper-test24-v1"
+    },
+    {
+      "id": "cup_tea",
+      "name": "合成茶杯",
+      "source_family": "synthetic2",
+      "frames": 96,
+      "train": 84,
+      "val": 0,
+      "test": 12,
+      "archive": "cup_tea.zip",
+      "bytes": 93221831,
+      "sha256": "065fbcee9a81ea48ec950ec1b07fffcfd7c6fd9d3e7034dbc31332085692b0f2",
+      "files": 1262,
+      "asset_tag": "paper-test24-v1"
     }
   ]
 }
