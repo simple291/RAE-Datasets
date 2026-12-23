@@ -1,6 +1,42 @@
 # RAE-Datasets
 
-[Eikonal 原始数据](#eikonal) · [论文固定 24 景](#论文测试批次) · [数据来源与引用](SOURCES.md)
+[合成数据原始包](#合成数据原始包) · [Eikonal 原始数据](#eikonal) · [论文固定 24 景](#论文测试批次) · [数据来源与引用](SOURCES.md)
+
+## 合成数据原始包
+
+两个 ZIP 共 **13 个场景、1,416 个机位**，合计 1,239 个训练视角和 177 个固定测试视角，无单独验证集。点击数据集名称查看预览、相机、掩码和评测真值说明。
+
+| 数据集 | 内容 | 场景 | 训练 / 测试 | 完整 ZIP | 校验 |
+|---|---|---:|---:|---|---|
+| [`synthetic2_all`](synthetic2_all/README.md) | 透明杯与水瓶、液体、标签和内部物体 | 6 | 504 / 72 | [541.30 MiB](https://github.com/simple291/RAE-Datasets/releases/download/synthetic2_all/synthetic2_all.zip) | [SHA-256](synthetic2_all/SHA256SUMS) |
+| [`synthetic_3_full`](synthetic_3_full/README.md) | 不透明镂空与细结构，含两套掩码及测试深度 | 7 | 735 / 105 | [1.56 GiB](https://github.com/simple291/RAE-Datasets/releases/download/synthetic_3_full/synthetic_3_full.zip) | [SHA-256](synthetic_3_full/SHA256SUMS) |
+
+请从 [Releases](https://github.com/simple291/RAE-Datasets/releases) 下载数据附件，解压到 `Datasets/` 即可保留各自的顶层目录。克隆仓库只会取得说明、预览和清单。两个原始包均按 `poses.json` 划分视角，`eval_gt/` 仅用于评测。
+
+若要复现论文固定 24 景，请使用下方的[论文测试批次](#论文测试批次)。其中第 22–24 景来自 `synthetic2_all`，采用适配后的目录结构。第 21 景 `synthetic-glass` 是另一只玻璃杯。原始包与论文批次分别发布，`download_datasets.py` 只管理论文批次。
+
+### 原始包校验
+
+从同一个发布页下载 `.zip` 和 `.files.sha256` 两个附件。在解压前，可用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 对照上表中的附件校验值。Linux 用户可在附件目录运行 `sha256sum -c SHA256SUMS`，请先将对应数据集目录里的 `SHA256SUMS` 保存到这里。
+
+按数据集说明解压后，目录示例为 `Datasets/synthetic2_all/cup_label/image/` 或 `Datasets/synthetic_3_full/flowers/image/`。在下载目录运行以下 Python 代码可逐文件检查解压结果，将 `name` 设为要检查的包名。
+
+```python
+from hashlib import sha256
+from pathlib import Path
+
+name = "synthetic2_all"  # 或 synthetic_3_full
+counts = {"synthetic2_all": 7548, "synthetic_3_full": 7211}
+rows = Path(f"{name}.files.sha256").read_text(encoding="utf-8").splitlines()
+if len(rows) != counts[name]:
+    raise ValueError("Unexpected file count")
+for row in rows:
+    expected, relative = row.split("  ", 1)
+    path = Path("Datasets") / relative
+    if sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError(f"Checksum mismatch: {path}")
+print(f"Verified {len(rows)} files")
+```
 
 ## Eikonal
 

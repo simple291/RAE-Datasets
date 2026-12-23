@@ -1,5 +1,12 @@
 # 数据来源与引用
 
+## 合成数据原始包
+
+两个数据集均由本项目使用种子 0 生成。发布包保留各场景的 RGB、标定、初始点云、掩码、评测文件、原说明与生成脚本。使用时请注明数据集名、发布标签、场景 ID、测试划分和训练掩码类型。此处沿用项目合成数据的来源说明，未增加许可条款。
+
+- [synthetic2_all](synthetic2_all/README.md) 由 `scripts/make_synthetic_cups_bottles.py` 生成，使用有限距离的房间、折射、全反射与路径吸收模拟玻璃及液体。`bottle_label`、`cup_label` 和 `cup_tea` 同时有 [paper-test24-v1 适配版本](https://github.com/simple291/RAE-Datasets/releases/tag/paper-test24-v1)。跨批次统计时请避免重复计入。
+- [synthetic_3_full](synthetic_3_full/README.md) 由 `scripts/make_synthetic_hollow_lf.py` 对距离场进行光线步进渲染。场景布置参考 ETH 光场拍摄风格，图像和相机由程序生成。镂空区域取决于场景的包络定义，植物枝叶间的空隙尤其如此。
+
 ## Eikonal
 
 本仓库的 [Eikonal](Eikonal/README.md) 收录原项目的 [Ball](https://eikonalfield.mpi-inf.mpg.de/datasets/Ball.zip)、[Glass](https://eikonalfield.mpi-inf.mpg.de/datasets/Glass.zip) 和 [WineGlass](https://eikonalfield.mpi-inf.mpg.de/datasets/WineGlass.zip)。各场景按本地原始目录合并打包，955 个文件与上游下载包逐文件 SHA-256 一致。图像和照片元数据、COLMAP 重建、相机位姿与原文件名均保留。使用时请遵循[原项目](https://eikonalfield.mpi-inf.mpg.de/)的使用条件并引用原论文。本仓库未为这些数据另行指定许可证。
