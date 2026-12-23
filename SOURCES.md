@@ -1,4 +1,12 @@
-# 论文测试批次的数据来源
+# 数据来源与引用
+
+## Eikonal
+
+本仓库的 [Eikonal](Eikonal/README.md) 收录原项目的 [Ball](https://eikonalfield.mpi-inf.mpg.de/datasets/Ball.zip)、[Glass](https://eikonalfield.mpi-inf.mpg.de/datasets/Glass.zip) 和 [WineGlass](https://eikonalfield.mpi-inf.mpg.de/datasets/WineGlass.zip)。各场景按本地原始目录合并打包，955 个文件与上游下载包逐文件 SHA-256 一致。图像和照片元数据、COLMAP 重建、相机位姿与原文件名均保留。使用时请遵循[原项目](https://eikonalfield.mpi-inf.mpg.de/)的使用条件并引用原论文。本仓库未为这些数据另行指定许可证。
+
+Mojtaba Bemana, Karol Myszkowski, Jeppe Revall Frisvad, Hans-Peter Seidel, Tobias Ritschel. *Eikonal Fields for Refractive Novel-View Synthesis*. SIGGRAPH 2022.
+
+## 论文测试批次的数据来源
 
 下表列出 24 个发布包的原始场景，以及 RAE 项目对该场景实际使用的适配。下载参数使用第一列的场景 ID。掩码描述物体在画面中的轮廓。对于透明物体，轮廓内可以透出背景。图像、掩码、相机和点云的具体文件、划分及坐标约定见各包清单。
 

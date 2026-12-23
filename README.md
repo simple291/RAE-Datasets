@@ -1,8 +1,18 @@
-# RAE-Datasets · 论文测试批次
+# RAE-Datasets
+
+[Eikonal 原始数据](#eikonal) · [论文固定 24 景](#论文测试批次) · [数据来源与引用](SOURCES.md)
+
+## Eikonal
+
+[下载 Eikonal.zip](https://github.com/simple291/RAE-Datasets/releases/download/Eikonal/Eikonal.zip)（1.76 GiB） · [目录结构、相机与校验方法](Eikonal/README.md) · [独立发布页](https://github.com/simple291/RAE-Datasets/releases/tag/Eikonal)
+
+包含 `Ball`、`Glass`、`WineGlass` 三个场景，共 955 个文件。解压到 `Datasets/` 后得到 `Datasets/Eikonal/`，保留原始目录、文件名和大小写。请使用上面的 ZIP 下载 Eikonal。下文的下载脚本和固定测试划分仅适用于论文批次。
+
+## 论文测试批次
 
 论文固定测试批 `paper-test24-v1` 用于比较 PresenceGS（历史实验名 RAE-Fable）与 ObjectGS。共 **24 个场景，2,593 个训练、205 个验证、322 个固定测试视角**。场景 1–21 的编号、文件和划分沿用原发布；22–24 是本次纳入的合成场景。[本次发布](https://github.com/simple291/RAE-Datasets/releases/tag/paper-test24-v1) · [原 21 景发布](https://github.com/simple291/RAE-Datasets/releases/tag/paper-test21-v1) · [固定测试视角](test_views.json) · [数据来源与许可](SOURCES.md)
 
-## 场景
+### 场景
 
 点击名称下载对应场景的 ZIP。完整下载量约 2.97 GiB。
 
@@ -34,7 +44,7 @@
 | [合成茶杯](https://github.com/simple291/RAE-Datasets/releases/download/paper-test24-v1/cup_tea.zip) | `cup_tea` | 84 | 0 | 12 |
 | **合计** | **24 个场景** | **2593** | **205** | **322** |
 
-## 下载与校验
+### 下载与校验
 
 使用 Python 3.9 或以上版本。场景和文件大小可离线查询。
 
@@ -48,7 +58,7 @@ python download_datasets.py --dataset bottle_label --dataset cup_label --dataset
 
 省略 `--dataset` 会下载全部 24 个场景。使用 `--tag paper-test21-v1` 可只下载原 21 景。`--download-only` 仅缓存 ZIP，`--cache` 可指定缓存目录。下载脚本支持断点续传，对照固定清单校验每包的字节数和 SHA-256，再还原到 `Datasets/<场景 ID>/`。也可以从上表直接下载 ZIP，用仓库根目录的校验表手动核对。[包清单](datasets.json) · [SHA-256](SHA256SUMS)
 
-## 文件与评测
+### 文件与评测
 
 每个场景包含原尺寸 RGB、逐帧相机内外参、可用掩码，以及训练时的前景与背景初始点云。`adaptation_manifest.json` 中的相对路径定位各类输入，`split.json` 记录固定划分。数据包还包含逐文件 SHA-256。合成玻璃杯及新增三个场景的材质分区、空背景与换背景真值单列在 `evaluation_only/`，仅用于评估。
 
