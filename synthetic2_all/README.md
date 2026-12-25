@@ -1,6 +1,6 @@
 # synthetic2_all · 透明杯与水瓶
 
-[下载完整 ZIP（541.30 MiB）](https://github.com/simple291/RAE-Datasets/releases/download/synthetic2_all/synthetic2_all.zip) · [逐文件 SHA-256](https://github.com/simple291/RAE-Datasets/releases/download/synthetic2_all/synthetic2_all.files.sha256) · [附件校验值](SHA256SUMS) · [固定测试视角](test_views.json) · [来源](../SOURCES.md#合成数据原始包)
+[下载完整 ZIP（541.30 MiB）](https://github.com/simple291/PresenceGS-Datasets/releases/download/synthetic2_all/synthetic2_all.zip) · [逐文件 SHA-256](https://github.com/simple291/PresenceGS-Datasets/releases/download/synthetic2_all/synthetic2_all.files.sha256) · [附件校验值](SHA256SUMS) · [固定测试视角](test_views.json) · [来源](../SOURCES.md#合成数据原始包)
 
 六个光线追踪场景共 **576 张 RGB 图像，504 训、72 测**。每个场景给出两圈已标定的相机，以及同一机位下更换房间纹理前后的结果。适合分别检查玻璃折射、液体吸收、内部物体和不透明标签的重建效果。
 
@@ -17,7 +17,7 @@
 
 ## 下载与读取
 
-从[独立发布页](https://github.com/simple291/RAE-Datasets/releases/tag/synthetic2_all)下载 ZIP 和逐文件清单。ZIP 共 567,598,183 字节，展开后 7,548 个文件合计 665,561,034 字节。将两个附件放在同一工作目录，按下列命令解压。需要校验时参阅[通用校验步骤](../README.md#原始包校验)。
+从[独立发布页](https://github.com/simple291/PresenceGS-Datasets/releases/tag/synthetic2_all)下载 ZIP 和逐文件清单。ZIP 共 567,598,183 字节，展开后 7,548 个文件合计 665,561,034 字节。将两个附件放在同一工作目录，按下列命令解压。需要校验时参阅[通用校验步骤](../README.md#原始包校验)。
 
 ```shell
 python -m zipfile -e synthetic2_all.zip Datasets

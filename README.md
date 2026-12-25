@@ -1,6 +1,16 @@
-# RAE-Datasets
+# PresenceGS-Datasets
 
-[合成数据原始包](#合成数据原始包) · [Eikonal 原始数据](#eikonal) · [论文固定 24 景](#论文测试批次) · [数据来源与引用](SOURCES.md)
+[NeRFBK 实拍透明瓶](#nerfbk-实拍透明瓶) · [合成数据原始包](#合成数据原始包) · [Eikonal 原始数据](#eikonal) · [论文固定 24 景](#论文测试批次) · [数据来源与引用](SOURCES.md)
+
+仓库原名 `RAE-Datasets`。全部数据通过 [GitHub Releases](https://github.com/simple291/PresenceGS-Datasets/releases) 发布。[ZIP 校验总表](ARCHIVES.sha256) 覆盖 28 个压缩包，其中 24 个属于论文测试批次，另有 4 个独立数据包。
+
+## NeRFBK 实拍透明瓶
+
+[下载 NERFBK_Bottle.zip](https://github.com/simple291/PresenceGS-Datasets/releases/download/NERFBK_Bottle/NERFBK_Bottle.zip)（390.80 MiB） · [相机与目录说明](NERFBK_Bottle/README.md) · [逐帧相机](NERFBK_Bottle/adaptation_manifest.json) · [固定划分](NERFBK_Bottle/split.json) · [附件 SHA-256](NERFBK_Bottle/SHA256SUMS) · [逐文件校验表](https://github.com/simple291/PresenceGS-Datasets/releases/download/NERFBK_Bottle/NERFBK_Bottle.files.sha256)
+
+`NERFBK_Bottle` 共 **300 个视角**，243 训练、27 验证、30 测试。解压到 `Datasets/` 后，`NERFBK_Bottle/raw/images/` 保留 1080×1920 原始 JPG，`NERFBK_Bottle/images/` 保留 540×960 校正 PNG。实验位姿和内参按原精度保存。两套图像共享外参，内参与畸变处理见场景说明。验证和测试掩码仅供评测。
+
+[透明瓶独立发布页](https://github.com/simple291/PresenceGS-Datasets/releases/tag/NERFBK_Bottle)提供完整数据。论文固定 24 景的编号和划分保持不变，`download_datasets.py` 仍只管理该批次。
 
 ## 合成数据原始包
 
@@ -8,10 +18,10 @@
 
 | 数据集 | 内容 | 场景 | 训练 / 测试 | 完整 ZIP | 校验 |
 |---|---|---:|---:|---|---|
-| [`synthetic2_all`](synthetic2_all/README.md) | 透明杯与水瓶、液体、标签和内部物体 | 6 | 504 / 72 | [541.30 MiB](https://github.com/simple291/RAE-Datasets/releases/download/synthetic2_all/synthetic2_all.zip) | [SHA-256](synthetic2_all/SHA256SUMS) |
-| [`synthetic_3_full`](synthetic_3_full/README.md) | 不透明镂空与细结构，含两套掩码及测试深度 | 7 | 735 / 105 | [1.56 GiB](https://github.com/simple291/RAE-Datasets/releases/download/synthetic_3_full/synthetic_3_full.zip) | [SHA-256](synthetic_3_full/SHA256SUMS) |
+| [`synthetic2_all`](synthetic2_all/README.md) | 透明杯与水瓶、液体、标签和内部物体 | 6 | 504 / 72 | [541.30 MiB](https://github.com/simple291/PresenceGS-Datasets/releases/download/synthetic2_all/synthetic2_all.zip) | [SHA-256](synthetic2_all/SHA256SUMS) |
+| [`synthetic_3_full`](synthetic_3_full/README.md) | 不透明镂空与细结构，含两套掩码及测试深度 | 7 | 735 / 105 | [1.56 GiB](https://github.com/simple291/PresenceGS-Datasets/releases/download/synthetic_3_full/synthetic_3_full.zip) | [SHA-256](synthetic_3_full/SHA256SUMS) |
 
-请从 [Releases](https://github.com/simple291/RAE-Datasets/releases) 下载数据附件，解压到 `Datasets/` 即可保留各自的顶层目录。克隆仓库只会取得说明、预览和清单。两个原始包均按 `poses.json` 划分视角，`eval_gt/` 仅用于评测。
+请从 [Releases](https://github.com/simple291/PresenceGS-Datasets/releases) 下载数据附件，解压到 `Datasets/` 即可保留各自的顶层目录。克隆仓库只会取得说明、预览和清单。两个原始包均按 `poses.json` 划分视角，`eval_gt/` 仅用于评测。
 
 若要复现论文固定 24 景，请使用下方的[论文测试批次](#论文测试批次)。其中第 22–24 景来自 `synthetic2_all`，采用适配后的目录结构。第 21 景 `synthetic-glass` 是另一只玻璃杯。原始包与论文批次分别发布，`download_datasets.py` 只管理论文批次。
 
@@ -40,13 +50,13 @@ print(f"Verified {len(rows)} files")
 
 ## Eikonal
 
-[下载 Eikonal.zip](https://github.com/simple291/RAE-Datasets/releases/download/Eikonal/Eikonal.zip)（1.76 GiB） · [目录结构、相机与校验方法](Eikonal/README.md) · [独立发布页](https://github.com/simple291/RAE-Datasets/releases/tag/Eikonal)
+[下载 Eikonal.zip](https://github.com/simple291/PresenceGS-Datasets/releases/download/Eikonal/Eikonal.zip)（1.76 GiB） · [目录结构、相机与校验方法](Eikonal/README.md) · [独立发布页](https://github.com/simple291/PresenceGS-Datasets/releases/tag/Eikonal)
 
 包含 `Ball`、`Glass`、`WineGlass` 三个场景，共 955 个文件。解压到 `Datasets/` 后得到 `Datasets/Eikonal/`，保留原始目录、文件名和大小写。请使用上面的 ZIP 下载 Eikonal。下文的下载脚本和固定测试划分仅适用于论文批次。
 
 ## 论文测试批次
 
-论文固定测试批 `paper-test24-v1` 用于比较 PresenceGS（历史实验名 RAE-Fable）与 ObjectGS。共 **24 个场景，2,593 个训练、205 个验证、322 个固定测试视角**。场景 1–21 的编号、文件和划分沿用原发布；22–24 是本次纳入的合成场景。[本次发布](https://github.com/simple291/RAE-Datasets/releases/tag/paper-test24-v1) · [原 21 景发布](https://github.com/simple291/RAE-Datasets/releases/tag/paper-test21-v1) · [固定测试视角](test_views.json) · [数据来源与许可](SOURCES.md)
+论文固定测试批 `paper-test24-v1` 用于比较 PresenceGS（历史实验名 RAE-Fable）与 ObjectGS。共 **24 个场景，2,593 个训练、205 个验证、322 个固定测试视角**。场景 1–21 的编号、文件和划分沿用原发布；22–24 是本次纳入的合成场景。[本次发布](https://github.com/simple291/PresenceGS-Datasets/releases/tag/paper-test24-v1) · [原 21 景发布](https://github.com/simple291/PresenceGS-Datasets/releases/tag/paper-test21-v1) · [固定测试视角](test_views.json) · [数据来源与许可](SOURCES.md)
 
 ### 场景
 
@@ -54,30 +64,30 @@ print(f"Verified {len(rows)} files")
 
 | 数据集 | 场景 ID | 训练 | 验证 | 测试 |
 |---|---|---:|---:|---:|
-| [百岁山](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/baisuishan.zip) | `baisuishan` | 81 | 9 | 6 |
-| [NERFBK 杯子](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/nerfbk-cup.zip) | `nerfbk-cup` | 233 | 26 | 28 |
-| [CO3D 水瓶 38_1742_5308](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/co3d-38-1742-5308.zip) | `co3d-38-1742-5308` | 177 | 0 | 25 |
-| [蜂蜜 honey_video](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/honey.zip) | `honey` | 50 | 0 | 6 |
-| [H03 金属鸟笼 23-19819-29334](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/uco3d-h03-birdcage.zip) | `uco3d-h03-birdcage` | 158 | 21 | 21 |
-| [粉色白边镂空篮 9-9955-3006](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/uco3d-pink-basket.zip) | `uco3d-pink-basket` | 152 | 19 | 20 |
-| [黄色长槽沥水篮 116-50670-77607](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/uco3d-yellow-basket.zip) | `uco3d-yellow-basket` | 144 | 18 | 19 |
-| [H01 白色购物篮 12-10308-28681](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/uco3d-h01-shopping-basket.zip) | `uco3d-h01-shopping-basket` | 158 | 21 | 21 |
-| [葡萄果篮 Basket](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/lf-basket.zip) | `lf-basket` | 120 | 15 | 15 |
-| [Africa](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/lf-africa.zip) | `lf-africa` | 120 | 15 | 15 |
-| [Ship](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/lf-ship.zip) | `lf-ship` | 124 | 16 | 16 |
-| [Plant](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/lf-plant.zip) | `lf-plant` | 120 | 15 | 15 |
-| [Thinplant](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/lf-thinplant.zip) | `lf-thinplant` | 114 | 14 | 15 |
-| [Torch](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/lf-torch.zip) | `lf-torch` | 106 | 13 | 14 |
-| [figurines 红色玩具椅](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/objectgs-figurines-chair.zip) | `objectgs-figurines-chair` | 123 | 0 | 4 |
-| [耳机 Headphones](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/objectgs-headphones.zip) | `objectgs-headphones` | 31 | 0 | 5 |
-| [teatime 茶杯与咖啡杯](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/objectgs-teatime.zip) | `objectgs-teatime` | 59 | 0 | 3 |
-| [bouquet 花束](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/lerf-bouquet.zip) | `lerf-bouquet` | 102 | 0 | 15 |
-| [v_004 三瓶](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/trade-v004.zip) | `trade-v004` | 56 | 0 | 8 |
-| [flower 曝光组 2](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/hdrnerf-flower.zip) | `hdrnerf-flower` | 29 | 3 | 3 |
-| [合成玻璃杯](https://github.com/simple291/RAE-Datasets/releases/download/paper-test21-v1/synthetic-glass.zip) | `synthetic-glass` | 84 | 0 | 12 |
-| [合成标签瓶](https://github.com/simple291/RAE-Datasets/releases/download/paper-test24-v1/bottle_label.zip) | `bottle_label` | 84 | 0 | 12 |
-| [合成标签杯](https://github.com/simple291/RAE-Datasets/releases/download/paper-test24-v1/cup_label.zip) | `cup_label` | 84 | 0 | 12 |
-| [合成茶杯](https://github.com/simple291/RAE-Datasets/releases/download/paper-test24-v1/cup_tea.zip) | `cup_tea` | 84 | 0 | 12 |
+| [百岁山](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/baisuishan.zip) | `baisuishan` | 81 | 9 | 6 |
+| [NERFBK 杯子](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/nerfbk-cup.zip) | `nerfbk-cup` | 233 | 26 | 28 |
+| [CO3D 水瓶 38_1742_5308](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/co3d-38-1742-5308.zip) | `co3d-38-1742-5308` | 177 | 0 | 25 |
+| [蜂蜜 honey_video](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/honey.zip) | `honey` | 50 | 0 | 6 |
+| [H03 金属鸟笼 23-19819-29334](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/uco3d-h03-birdcage.zip) | `uco3d-h03-birdcage` | 158 | 21 | 21 |
+| [粉色白边镂空篮 9-9955-3006](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/uco3d-pink-basket.zip) | `uco3d-pink-basket` | 152 | 19 | 20 |
+| [黄色长槽沥水篮 116-50670-77607](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/uco3d-yellow-basket.zip) | `uco3d-yellow-basket` | 144 | 18 | 19 |
+| [H01 白色购物篮 12-10308-28681](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/uco3d-h01-shopping-basket.zip) | `uco3d-h01-shopping-basket` | 158 | 21 | 21 |
+| [葡萄果篮 Basket](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/lf-basket.zip) | `lf-basket` | 120 | 15 | 15 |
+| [Africa](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/lf-africa.zip) | `lf-africa` | 120 | 15 | 15 |
+| [Ship](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/lf-ship.zip) | `lf-ship` | 124 | 16 | 16 |
+| [Plant](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/lf-plant.zip) | `lf-plant` | 120 | 15 | 15 |
+| [Thinplant](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/lf-thinplant.zip) | `lf-thinplant` | 114 | 14 | 15 |
+| [Torch](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/lf-torch.zip) | `lf-torch` | 106 | 13 | 14 |
+| [figurines 红色玩具椅](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/objectgs-figurines-chair.zip) | `objectgs-figurines-chair` | 123 | 0 | 4 |
+| [耳机 Headphones](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/objectgs-headphones.zip) | `objectgs-headphones` | 31 | 0 | 5 |
+| [teatime 茶杯与咖啡杯](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/objectgs-teatime.zip) | `objectgs-teatime` | 59 | 0 | 3 |
+| [bouquet 花束](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/lerf-bouquet.zip) | `lerf-bouquet` | 102 | 0 | 15 |
+| [v_004 三瓶](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/trade-v004.zip) | `trade-v004` | 56 | 0 | 8 |
+| [flower 曝光组 2](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/hdrnerf-flower.zip) | `hdrnerf-flower` | 29 | 3 | 3 |
+| [合成玻璃杯](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test21-v1/synthetic-glass.zip) | `synthetic-glass` | 84 | 0 | 12 |
+| [合成标签瓶](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test24-v1/bottle_label.zip) | `bottle_label` | 84 | 0 | 12 |
+| [合成标签杯](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test24-v1/cup_label.zip) | `cup_label` | 84 | 0 | 12 |
+| [合成茶杯](https://github.com/simple291/PresenceGS-Datasets/releases/download/paper-test24-v1/cup_tea.zip) | `cup_tea` | 84 | 0 | 12 |
 | **合计** | **24 个场景** | **2593** | **205** | **322** |
 
 ### 下载与校验
@@ -85,8 +95,8 @@ print(f"Verified {len(rows)} files")
 使用 Python 3.9 或以上版本。场景和文件大小可离线查询。
 
 ```shell
-git clone https://github.com/simple291/RAE-Datasets.git
-cd RAE-Datasets
+git clone https://github.com/simple291/PresenceGS-Datasets.git
+cd PresenceGS-Datasets
 python -m pip install requests
 python download_datasets.py --list
 python download_datasets.py --dataset bottle_label --dataset cup_label --dataset cup_tea --output Datasets

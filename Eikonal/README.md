@@ -1,8 +1,8 @@
 # Eikonal
 
-[下载 Eikonal.zip](https://github.com/simple291/RAE-Datasets/releases/download/Eikonal/Eikonal.zip) · [逐文件 SHA-256](https://github.com/simple291/RAE-Datasets/releases/download/Eikonal/Eikonal.files.sha256) · [附件校验值](SHA256SUMS) · [上游来源与论文](../SOURCES.md#eikonal)
+[下载 Eikonal.zip](https://github.com/simple291/PresenceGS-Datasets/releases/download/Eikonal/Eikonal.zip) · [逐文件 SHA-256](https://github.com/simple291/PresenceGS-Datasets/releases/download/Eikonal/Eikonal.files.sha256) · [附件校验值](SHA256SUMS) · [上游来源与论文](../SOURCES.md#eikonal)
 
-压缩包共 1,893,449,781 字节（1.76 GiB），解压后文件合计 3,353,793,859 字节（3.12 GiB）。数据通过 [GitHub Releases](https://github.com/simple291/RAE-Datasets/releases/tag/Eikonal) 分发。克隆仓库或下载 Source code 只能取得文档和清单。
+压缩包共 1,893,449,781 字节（1.76 GiB），解压后文件合计 3,353,793,859 字节（3.12 GiB）。数据通过 [GitHub Releases](https://github.com/simple291/PresenceGS-Datasets/releases/tag/Eikonal) 分发。克隆仓库或下载 Source code 只能取得文档和清单。
 
 | 场景 | 原尺寸照片 | 同机位低分辨率照片 | 视频帧 | 全部文件 |
 |---|---:|---:|---:|---:|

@@ -1,6 +1,6 @@
 # synthetic_3_full · 镂空与细结构
 
-[下载完整 ZIP（1.56 GiB）](https://github.com/simple291/RAE-Datasets/releases/download/synthetic_3_full/synthetic_3_full.zip) · [逐文件 SHA-256](https://github.com/simple291/RAE-Datasets/releases/download/synthetic_3_full/synthetic_3_full.files.sha256) · [附件校验值](SHA256SUMS) · [固定测试视角](test_views.json) · [来源](../SOURCES.md#合成数据原始包)
+[下载完整 ZIP（1.56 GiB）](https://github.com/simple291/PresenceGS-Datasets/releases/download/synthetic_3_full/synthetic_3_full.zip) · [逐文件 SHA-256](https://github.com/simple291/PresenceGS-Datasets/releases/download/synthetic_3_full/synthetic_3_full.files.sha256) · [附件校验值](SHA256SUMS) · [固定测试视角](test_views.json) · [来源](../SOURCES.md#合成数据原始包)
 
 七个不透明物体场景共 **840 张 RGB 图像，735 训、105 测**。物体放在铺有桌布的圆桌上，相机从三圈不同高度拍摄。每帧同时提供保留孔洞和填实孔洞的掩码，便于测量粗轮廓对细杆、枝叶和镂空区域的影响。
 
@@ -18,7 +18,7 @@
 
 ## 下载与读取
 
-从[独立发布页](https://github.com/simple291/RAE-Datasets/releases/tag/synthetic_3_full)下载 ZIP 和逐文件清单。ZIP 共 1,669,840,791 字节，展开后 7,211 个文件合计 2,078,207,179 字节。将两个附件放在同一工作目录，按下列命令解压。需要校验时参阅[通用校验步骤](../README.md#原始包校验)。
+从[独立发布页](https://github.com/simple291/PresenceGS-Datasets/releases/tag/synthetic_3_full)下载 ZIP 和逐文件清单。ZIP 共 1,669,840,791 字节，展开后 7,211 个文件合计 2,078,207,179 字节。将两个附件放在同一工作目录，按下列命令解压。需要校验时参阅[通用校验步骤](../README.md#原始包校验)。
 
 ```shell
 python -m zipfile -e synthetic_3_full.zip Datasets

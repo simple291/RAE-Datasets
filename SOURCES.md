@@ -1,10 +1,16 @@
 # 数据来源与引用
 
+## NeRFBK 实拍透明瓶
+
+[NERFBK_Bottle](NERFBK_Bottle/README.md) 来自 Fondazione Bruno Kessler 的 3D Optical Metrology 单位（3DOM-FBK）发布的 [NeRFBK · Bottle](https://github.com/3DOM-FBK/NeRFBK)。原图共 300 张。PresenceGS 保存原始 JPG，并提供缩放、COLMAP 相机标定、去畸变、代理掩码、视角划分和逐帧对应关系。相机由项目使用全部视角重建。原图和改编数据按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 分享，请注明来源、说明改动、仅限非商业使用并以相同许可分享改编数据。
+
+请按[上游说明](https://github.com/3DOM-FBK/NeRFBK#license)引用 Ziyang Yan、Gabriele Mazzacca、Simone Rigon、Elisa Mariarosaria Farella、Pawel Trybala、Fabio Remondino 的[数据论文](https://doi.org/10.5194/isprs-archives-XLVIII-1-W3-2023-219-2023)及 Fabio Remondino 等人的[重建评估论文](https://doi.org/10.3390/rs15143585)。
+
 ## 合成数据原始包
 
 两个数据集均由本项目使用种子 0 生成。发布包保留各场景的 RGB、标定、初始点云、掩码、评测文件、原说明与生成脚本。使用时请注明数据集名、发布标签、场景 ID、测试划分和训练掩码类型。此处沿用项目合成数据的来源说明，未增加许可条款。
 
-- [synthetic2_all](synthetic2_all/README.md) 由 `scripts/make_synthetic_cups_bottles.py` 生成，使用有限距离的房间、折射、全反射与路径吸收模拟玻璃及液体。`bottle_label`、`cup_label` 和 `cup_tea` 同时有 [paper-test24-v1 适配版本](https://github.com/simple291/RAE-Datasets/releases/tag/paper-test24-v1)。跨批次统计时请避免重复计入。
+- [synthetic2_all](synthetic2_all/README.md) 由 `scripts/make_synthetic_cups_bottles.py` 生成，使用有限距离的房间、折射、全反射与路径吸收模拟玻璃及液体。`bottle_label`、`cup_label` 和 `cup_tea` 同时有 [paper-test24-v1 适配版本](https://github.com/simple291/PresenceGS-Datasets/releases/tag/paper-test24-v1)。跨批次统计时请避免重复计入。
 - [synthetic_3_full](synthetic_3_full/README.md) 由 `scripts/make_synthetic_hollow_lf.py` 对距离场进行光线步进渲染。场景布置参考 ETH 光场拍摄风格，图像和相机由程序生成。镂空区域取决于场景的包络定义，植物枝叶间的空隙尤其如此。
 
 ## Eikonal

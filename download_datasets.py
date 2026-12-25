@@ -72,7 +72,7 @@ def download(url, path, expected=None, retries=5):
                 return path
             partial.unlink()  # Only this script's incomplete cache artifact.
             offset = 0
-        headers = {"User-Agent": "RAE-Datasets-Download/2"}
+        headers = {"User-Agent": "PresenceGS-Datasets-Download/2"}
         if offset:
             headers["Range"] = f"bytes={offset}-"
         try:
@@ -160,7 +160,7 @@ def restore(bundle, output, scene):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", default="simple291/RAE-Datasets")
+    parser.add_argument("--repo", default="simple291/PresenceGS-Datasets")
     parser.add_argument("--tag", help="Batch release (default: catalog version); use paper-test21-v1 for the original 21")
     parser.add_argument("--output", type=Path, default=Path("Datasets"))
     parser.add_argument("--cache", type=Path, default=Path(".rae-datasets-cache"))
